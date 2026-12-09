@@ -3,248 +3,142 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Cek Nama Rekening</title>
-
+<title>Cek Nama Rekening & E-Wallet</title>
 <style>
-* {
-  box-sizing: border-box;
-}
-
-body {
-  margin: 0;
-  font-family: Arial, sans-serif;
-  background: linear-gradient(135deg, #eef2ff, #ecfeff);
-  min-height: 100vh;
-  color: #101828;
-}
-
-header {
-  background: white;
-  border-bottom: 1px solid #e5e7eb;
-  padding: 18px 7%;
-  font-size: 20px;
-  font-weight: bold;
-}
-
-main {
-  display: flex;
-  justify-content: center;
-  padding: 60px 20px;
-}
-
-.card {
-  width: 100%;
-  max-width: 550px;
-  background: white;
-  padding: 35px;
-  border-radius: 22px;
-  box-shadow: 0 20px 60px rgba(0,0,0,.12);
-}
-
-h1 {
-  margin-top: 0;
-  font-size: 30px;
-}
-
-.subtitle {
-  color: #667085;
-  margin-bottom: 30px;
-}
-
-label {
-  display: block;
-  font-weight: bold;
-  margin: 18px 0 8px;
-}
-
-select,
-input,
-button {
-  width: 100%;
-  height: 52px;
-  border-radius: 12px;
-  font-size: 16px;
-}
-
-select,
-input {
-  border: 1px solid #d0d5dd;
-  padding: 0 14px;
-  background: white;
-}
-
-button {
-  margin-top: 24px;
-  border: none;
-  color: white;
-  font-weight: bold;
-  background: linear-gradient(90deg, #635bff, #0891b2);
-  cursor: pointer;
-}
-
-button:disabled {
-  opacity: .6;
-}
-
-.result {
-  display: none;
-  margin-top: 22px;
-  padding: 18px;
-  border-radius: 14px;
-}
-
-.success {
-  display: block;
-  background: #ecfdf3;
-  border: 1px solid #abefc6;
-  color: #067647;
-}
-
-.error {
-  display: block;
-  background: #fffaeb;
-  border: 1px solid #fedf89;
-  color: #92400e;
-}
-
-.name {
-  font-size: 23px;
-  font-weight: bold;
-  margin-top: 7px;
-}
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:linear-gradient(135deg,#eef2ff,#ecfeff);min-height:100vh;color:#101828}
+header{background:white;border-bottom:1px solid #e5e7eb;padding:18px 7%;font-size:20px;font-weight:bold}
+main{display:flex;justify-content:center;padding:60px 20px}
+.card{width:100%;max-width:550px;background:white;padding:35px;border-radius:22px;box-shadow:0 20px 60px rgba(0,0,0,.12)}
+h1{margin-top:0;font-size:28px}
+.subtitle{color:#667085;margin-bottom:30px}
+label{display:block;font-weight:bold;margin:18px 0 8px}
+select,input,button{width:100%;height:52px;border-radius:12px;font-size:16px}
+select,input{border:1px solid #d0d5dd;padding:0 14px;background:white}
+button{margin-top:24px;border:0;color:white;font-weight:bold;background:linear-gradient(90deg,#635bff,#0891b2);cursor:pointer}
+button:disabled{opacity:.6}
+.result{display:none;margin-top:22px;padding:18px;border-radius:14px}
+.success{display:block;background:#ecfdf3;border:1px solid #abefc6;color:#067647}
+.error{display:block;background:#fffaeb;border:1px solid #fedf89;color:#92400e}
+.name{font-size:23px;font-weight:bold;margin-top:7px;overflow-wrap:anywhere}
 </style>
 </head>
-
 <body>
-
-<header>
-  ✓ CekRekening
-</header>
-
+<header>✓ CekRekening</header>
 <main>
 <div class="card">
+<h1>Cek Nama Penerima</h1>
+<p class="subtitle">Verifikasi nama pemilik rekening bank atau e-wallet sebelum transfer.</p>
 
-<h1>Cek Nama Rekening</h1>
-
-<p class="subtitle">
-Verifikasi nama pemilik rekening sebelum melakukan transfer.
-</p>
-
-<label>Pilih Bank</label>
-
-<select id="bank">
-  <option value="">-- Pilih Bank --</option>
-  <option value="bca">BCA</option>
-  <option value="bni">BNI</option>
-  <option value="bri">BRI</option>
-  <option value="mandiri">Mandiri</option>
-  <option value="btn">BTN</option>
-  <option value="cimb">CIMB Niaga</option>
-  <option value="permata">Permata</option>
-  <option value="danamon">Danamon</option>
-  <option value="ocbc">OCBC</option>
-  <option value="bsi">BSI</option>
+<label>Jenis Akun</label>
+<select id="type">
+<option value="bank">Rekening Bank</option>
+<option value="ewallet">E-Wallet</option>
 </select>
 
-<label>Nomor Rekening</label>
+<label id="providerLabel">Pilih Bank</label>
+<select id="provider">
+<option value="">-- Pilih Bank --</option>
+</select>
 
-<input
-  id="account"
-  type="text"
-  inputmode="numeric"
-  placeholder="Masukkan nomor rekening"
->
+<label id="numberLabel">Nomor Rekening</label>
+<input id="account" type="text" inputmode="numeric" placeholder="Masukkan nomor rekening">
 
-<button id="checkButton">
-  CEK NAMA REKENING
-</button>
-
+<button id="checkButton">CEK NAMA</button>
 <div id="result" class="result"></div>
-
 </div>
 </main>
 
 <script>
-
-const bank = document.getElementById("bank");
+const type = document.getElementById("type");
+const provider = document.getElementById("provider");
+const providerLabel = document.getElementById("providerLabel");
+const numberLabel = document.getElementById("numberLabel");
 const account = document.getElementById("account");
 const button = document.getElementById("checkButton");
 const result = document.getElementById("result");
 
-button.addEventListener("click", async () => {
+const options = {
+ bank: [
+  ["bca","BCA"],["bni","BNI"],["bri","BRI"],
+  ["mandiri","Mandiri"],["btn","BTN"],
+  ["cimb","CIMB Niaga"],["permata","Permata"],
+  ["danamon","Danamon"],["ocbc","OCBC"],["bsi","BSI"]
+ ],
+ ewallet: [
+  ["dana","DANA"],["gopay","GoPay"],
+  ["ovo","OVO"],["shopeepay","ShopeePay"]
+ ]
+};
 
-  result.className = "result";
-  result.style.display = "none";
+function updateOptions(){
+ const isBank = type.value === "bank";
+ providerLabel.textContent = isBank ? "Pilih Bank" : "Pilih E-Wallet";
+ numberLabel.textContent = isBank ? "Nomor Rekening" : "Nomor HP";
+ account.placeholder = isBank ? "Masukkan nomor rekening" : "Masukkan nomor HP";
+ provider.innerHTML = '<option value="">-- Pilih ' +
+   (isBank ? "Bank" : "E-Wallet") + ' --</option>';
 
-  if (!bank.value) {
-    result.className = "result error";
-    result.textContent = "Silakan pilih bank terlebih dahulu.";
-    return;
-  }
+ options[type.value].forEach(([value,label])=>{
+  const option = document.createElement("option");
+  option.value = value;
+  option.textContent = label;
+  provider.appendChild(option);
+ });
 
-  if (!account.value.trim()) {
-    result.className = "result error";
-    result.textContent = "Silakan masukkan nomor rekening.";
-    return;
-  }
+ result.style.display = "none";
+}
+type.addEventListener("change",updateOptions);
+updateOptions();
 
-  button.disabled = true;
-  button.textContent = "MEMERIKSA...";
+button.addEventListener("click",async()=>{
+ result.className = "result";
+ result.style.display = "none";
 
-  try {
+ if(!provider.value){
+  result.className = "result error";
+  result.textContent = "Silakan pilih bank atau e-wallet.";
+  return;
+ }
+ if(!account.value.trim()){
+  result.className = "result error";
+  result.textContent = "Silakan masukkan nomor rekening atau HP.";
+  return;
+ }
 
-    const response = await fetch("/api/check", {
-      method: "POST",
+ button.disabled = true;
+ button.textContent = "MEMERIKSA...";
 
-      headers: {
-        "Content-Type": "application/json"
-      },
+ try{
+  const response = await fetch("/api/check",{
+   method:"POST",
+   headers:{"Content-Type":"application/json"},
+   body:JSON.stringify({
+    account_type:type.value,
+    provider_code:provider.value,
+    account_number:account.value.trim()
+   })
+  });
 
-      body: JSON.stringify({
-        bank_code: bank.value,
-        account_number: account.value.trim()
-      })
-    });
+  const data = await response.json();
+  if(!response.ok) throw new Error(data.message || "Pengecekan gagal.");
+  if(!data.account_holder) throw new Error("Nama pemilik akun tidak ditemukan.");
 
-    const data = await response.json();
-
-    if (!response.ok) {
-      throw new Error(
-        data.message || "Rekening tidak dapat diverifikasi."
-      );
-    }
-
-    if (!data.account_holder) {
-      throw new Error(
-        "Nama pemilik rekening tidak ditemukan."
-      );
-    }
-
-    result.className = "result success";
-
-    result.innerHTML =
-      "✓ Rekening ditemukan" +
-      "<div class='name'>" +
-      data.account_holder +
-      "</div>";
-
-  } catch (error) {
-
-    result.className = "result error";
-
-    result.textContent =
-      "⚠ " + error.message;
-
-  } finally {
-
-    button.disabled = false;
-    button.textContent = "CEK NAMA REKENING";
-
-  }
-
+  result.className = "result success";
+  result.replaceChildren();
+  result.append("✓ Nama penerima ditemukan");
+  const name = document.createElement("div");
+  name.className = "name";
+  name.textContent = data.account_holder;
+  result.appendChild(name);
+ }catch(error){
+  result.className = "result error";
+  result.textContent = "⚠ " + error.message;
+ }finally{
+  button.disabled = false;
+  button.textContent = "CEK NAMA";
+ }
 });
-
 </script>
-
 </body>
 </html>
